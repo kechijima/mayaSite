@@ -26,8 +26,8 @@ export interface LegalDates {
 }
 
 // 制定日は公開(本番デプロイ)した日に合わせる。改定したら revised を足す。
-export const TERMS_DATES: LegalDates = { enacted: '2026年11月11日' }
-export const PRIVACY_DATES: LegalDates = { enacted: '2026年11月11日' }
+export const TERMS_DATES: LegalDates = { enacted: '2026年11月11日', revised: '2026年12月16日' }
+export const PRIVACY_DATES: LegalDates = { enacted: '2026年11月11日', revised: '2026年12月16日' }
 
 /** 規約類の相互リンク(各ページ末尾・フッター) */
 export const LEGAL_LINKS = [
