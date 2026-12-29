@@ -34,7 +34,7 @@ export interface PlanDef {
 
 export const PLANS: Record<PlanId, PlanDef> = {
   subscription: { id: 'subscription', name: '有料会員', price: 5500, billing: '月額・自動更新', needsKin: false },
-  single: { id: 'single', name: 'この記事のみ', price: 550, billing: '1回のお支払い', needsKin: true }
+  single: { id: 'single', name: 'この鑑定結果のみ', price: 550, billing: '1回のお支払い', needsKin: true }
 }
 
 export function parsePlan(value: LocationQueryValue | LocationQueryValue[] | undefined): PlanId | null {

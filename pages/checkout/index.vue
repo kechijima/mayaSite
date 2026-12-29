@@ -76,8 +76,8 @@ const blocker = computed<'suspended' | 'team' | 'already-paid' | 'already-bought
             <NuxtLink :to="params.redirect ?? '/'" class="btn-outline">診断結果へ戻る</NuxtLink>
           </template>
           <template v-else-if="blocker === 'already-bought'">
-            <p class="mb-2 text-[14.5px]"><span style="color: var(--gold-deep);">✓</span> KIN{{ order.kin }} の記事は購入済みです</p>
-            <p class="mb-4 text-[13px] leading-[1.9]" style="color: var(--ink-soft);">この記事の有料エリアはすでにご覧いただけます。</p>
+            <p class="mb-2 text-[14.5px]"><span style="color: var(--gold-deep);">✓</span> KIN{{ order.kin }} の鑑定結果は購入済みです</p>
+            <p class="mb-4 text-[13px] leading-[1.9]" style="color: var(--ink-soft);">この鑑定結果の有料エリアはすでにご覧いただけます。</p>
             <NuxtLink :to="params.redirect ?? '/'" class="btn-outline">診断結果へ戻る</NuxtLink>
           </template>
           <template v-else>
@@ -91,13 +91,13 @@ const blocker = computed<'suspended' | 'team' | 'already-paid' | 'already-bought
           <section class="panel panel--plan">
             <dl class="orderlist">
               <div><dt>プラン</dt><dd class="font-bold">{{ plan.name }}</dd></div>
-              <div v-if="order.kin !== null"><dt>対象</dt><dd>KIN{{ order.kin }} の診断結果</dd></div>
+              <div v-if="order.kin !== null"><dt>対象</dt><dd>KIN{{ order.kin }} の鑑定結果の閲覧</dd></div>
               <div><dt>お支払い</dt><dd>{{ plan.billing }}</dd></div>
               <div><dt>ご登録メール</dt><dd class="break-all">{{ user.email }}</dd></div>
               <div class="orderlist__total"><dt>お支払い金額</dt><dd><strong>{{ formatYen(plan.price) }}</strong><small>{{ plan.id === 'subscription' ? '/月' : '' }}（税込）</small></dd></div>
             </dl>
             <p v-if="plan.id === 'subscription'" class="mt-3 text-[11.5px] leading-[1.8]" style="color: var(--ink-faint);">
-              毎月同じ日に自動で更新されます。解約はマイページからいつでも行えます（解約後の閲覧期間は準備中です）。
+              解約手続きが完了するまで、毎月同じ日に自動で更新されます。解約は次回決済日の5日前までにマイページから行ってください。解約後の閲覧は、解約手続きの完了時に終了します。
             </p>
             <NuxtLink :to="payLink" class="btn-gold mt-5 w-full">お支払いへ進む</NuxtLink>
           </section>

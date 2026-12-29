@@ -218,7 +218,7 @@ async function submitCode() {
           </div>
           <p v-if="cancelError" class="notice mt-3">{{ cancelError }}</p>
           <div v-if="purchasedKins.length" class="mt-4 border-t pt-3" style="border-color: var(--gold-line-soft);">
-            <p class="formlabel">購入済みの記事</p>
+            <p class="formlabel">購入済みの鑑定結果</p>
             <ul class="flex flex-wrap gap-2 text-[13px]">
               <li v-for="k in purchasedKins" :key="k">
                 <NuxtLink :to="`/kin/${k}/detail`" class="btn-outline !px-3 !py-1.5 !text-[12.5px]">KIN{{ k }}</NuxtLink>

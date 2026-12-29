@@ -47,7 +47,7 @@ const loginLink = computed(() => (redirect.value ? `/login?redirect=${encodeURIC
       <!-- KIN の指定が無い(テスト結果などから来た)ときは有料会員の1枚だけなので、2カラムをやめて中央に置く(2026-11-22 要望) -->
       <div class="plans" :class="{ 'plans--single': kin === null }">
         <!-- おすすめ。DOM順でも先頭にして、モバイルの縦積みで最初に目に入るようにする。
-             2カラム(640px以上)では CSS の order で右側に置く(左は「この記事のみ」)。 -->
+             2カラム(640px以上)では CSS の order で右側に置く(左は「この鑑定結果のみ」)。 -->
         <section class="plancard plancard--reco" aria-labelledby="plan-subscription">
           <span class="plancard__badge">おすすめ</span>
           <h2 id="plan-subscription" class="plancard__name">有料会員</h2>
@@ -62,15 +62,15 @@ const loginLink = computed(() => (redirect.value ? `/login?redirect=${encodeURIC
         </section>
 
         <section v-if="kin !== null" class="plancard" aria-labelledby="plan-single">
-          <h2 id="plan-single" class="plancard__name">この記事のみ</h2>
-          <p class="plancard__target">KIN{{ kin }} の診断結果</p>
+          <h2 id="plan-single" class="plancard__name">この鑑定結果のみ</h2>
+          <p class="plancard__target">KIN{{ kin }} の鑑定結果の閲覧（個別購入）</p>
           <p class="plancard__price"><strong>{{ formatYen(PLANS.single.price) }}</strong></p>
           <p class="plancard__tax">税込・1回のお支払い</p>
           <ul class="plancard__features">
             <li><svg><use href="#i-check" /></svg>KIN{{ kin }} の診断結果の有料エリアをすべて</li>
             <li><svg><use href="#i-check" /></svg>このKINの関係性・運命数字の詳細も</li>
           </ul>
-          <NuxtLink :to="singleLink" class="btn-outline">この記事を購入する</NuxtLink>
+          <NuxtLink :to="singleLink" class="btn-outline">この鑑定結果を購入する</NuxtLink>
         </section>
       </div>
 

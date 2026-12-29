@@ -42,7 +42,7 @@ withDefaults(defineProps<{ to?: string; totalChars?: number; membersOnly?: strin
         </template>
         <template v-else>
           <p class="gated__lead">この続きを見るには</p>
-          <p class="gated__price">この記事は<strong>￥550</strong>で読めます</p>
+          <p class="gated__price">この鑑定結果は<strong>￥550</strong>で読めます</p>
           <p class="gated__subprice">有料会員なら、すべての診断結果が読み放題</p>
           <NuxtLink :to="to" class="gated__cta">
             <svg><use href="#i-lock" /></svg>続きを購入する
