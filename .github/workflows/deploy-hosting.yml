@@ -1,0 +1,36 @@
+# main に入ったら Firebase Hosting(本番、プロジェクト mayachannel-34fd5)へ自動で公開する。
+# 鍵は GitHub の Settings > Secrets and variables > Actions の
+# FIREBASE_SERVICE_ACCOUNT_MAYACHANNEL_34FD5 (サービスアカウントの JSON キー) から読む。
+# 公開するのは Hosting だけ。firestore.rules / indexes は今までどおり手で
+# `npx firebase deploy --only firestore:rules` などで出す(CLAUDE.md「Deployment」の順番を守るため)。
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MAYACHANNEL_34FD5 }}
+          channelId: live
+          projectId: mayachannel-34fd5
