@@ -26,8 +26,9 @@ export interface LegalDates {
 }
 
 // 制定日は公開(本番デプロイ)した日に合わせる。改定したら revised を足す。
-export const TERMS_DATES: LegalDates = { enacted: '2026年11月11日' }
-export const PRIVACY_DATES: LegalDates = { enacted: '2026年11月11日' }
+// 2026-12-16 に利用規約・プライバシーポリシーを改定(運営者名の変更)。2026-12-29 に利用規約を改定(料金・解約・返金の表記)。
+export const TERMS_DATES: LegalDates = { enacted: '2026年11月11日', revised: '2026年12月29日' }
+export const PRIVACY_DATES: LegalDates = { enacted: '2026年11月11日', revised: '2026年12月16日' }
 
 /** 規約類の相互リンク(各ページ末尾・フッター) */
 export const LEGAL_LINKS = [
